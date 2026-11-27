@@ -91,6 +91,17 @@ On the command line: `run.bat you.jpg hairstyle.jpg -o out.png` (`--colour other
 - Shave suits stubble and short beards; on a full beard it leaves a smudge: use the AI **Clean shaven** for that.
 - Use it on yourself, on generated people, or on people who agreed.
 
+## Inoculant
+
+**Inoculant: poison / cure...** in the side panel (when [Inoculant](https://github.com/CursedPrograms/Inoculant) is installed):
+
+- **Save with poison:** saved pictures get an almost invisible cloak on the faces, against face swaps and face
+  recognition. Inoculant's report (how far the face moved from you) shows in the status line.
+- **Cure poison when I open a photo:** photos you open are checked for a cloak and washed with Inoculant's
+  purifiers first.
+- Strength, steps, texture, colour, robustness and the cure's JPEG quality, blur and shrink are sliders.
+- The settings are shared by every Changeling.
+
 ## Licenses
 
 Tonsor is MIT. HairFastGAN is MIT. Its StyleGAN2 FFHQ weights are under NVIDIA's non-commercial license, so this is

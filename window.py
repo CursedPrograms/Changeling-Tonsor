@@ -14,6 +14,7 @@ import time
 import tkinter as tk
 import webbrowser
 from gallery import remember, show as show_gallery
+from inoculant_bridge import InoculantBridge
 from tkinter import filedialog
 
 import customtkinter as ctk
@@ -177,6 +178,8 @@ class Window:
         self.bar.pack(fill="x", padx=12, pady=(4, 2))
         self.status = ctk.CTkLabel(side, text="", text_color="gray65", wraplength=270, justify="left")
         self.status.pack(anchor="w", padx=12)
+        self.inoc = InoculantBridge(self.root, lambda t: self.status.configure(text=t))
+        self.inoc.button(side)
         self._beard_controls(side)
         self.save_btn = ctk.CTkButton(side, text="Save  (Ctrl+S)", command=self.save, state="disabled")
         self.save_btn.pack(fill="x", padx=12, pady=(10, 0))
@@ -437,7 +440,7 @@ class Window:
                                                   initialdir=HAIRSTYLES if key != "you" and os.path.isdir(HAIRSTYLES) else None)
         if not path:
             return
-        image = read_rgb(path)
+        image = read_rgb(self.inoc.incoming(path))
         if image is None:
             self.status.configure(text=f"Can't read {os.path.basename(path)}")
             return
@@ -491,7 +494,7 @@ class Window:
                                             initialdir=os.path.dirname(self.paths["you"] or HERE),
                                             initialfile=f"{stem}_with_{style}.png",
                                             filetypes=[("PNG", "*.png"), ("JPEG", "*.jpg")])
-        if path and write_rgb(path, picture):
+        if path and self.inoc.write(path, lambda p: write_rgb(p, picture)):
             self.status.configure(text=f"Saved {os.path.basename(path)}")
             remember(path, "Tonsor")
 
